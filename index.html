@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BOXHEAD — Zombie Arena</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="gameContainer">
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- ══════════════════ HUD ══════════════════ -->
+    <div id="hud" class="hidden">
+
+      <div id="hudTop">
+        <div id="hudLeft">
+          <div class="hud-label">HEALTH</div>
+          <div id="healthWrap">
+            <div id="healthBar"><div id="healthFill"></div></div>
+            <span id="healthNum">100</span>
+          </div>
+          <div id="livesRow">
+            <span class="hud-label">LIVES</span>
+            <span id="livesNum">❤ ❤ ❤</span>
+          </div>
+        </div>
+
+        <div id="hudCenter">
+          <div id="waveDisplay">WAVE <span id="waveNum">1</span></div>
+          <div id="waveStatus"></div>
+        </div>
+
+        <div id="hudRight">
+          <div class="hud-label">SCORE</div>
+          <div id="scoreNum">0</div>
+          <div class="hud-label" style="margin-top:6px">WEAPON</div>
+          <div id="weaponName">PISTOL</div>
+          <div id="ammoDisplay">∞</div>
+        </div>
+      </div>
+
+      <div id="weaponSlots">
+        <div id="ws0" class="wslot active">
+          <span class="wkey">1</span>
+          <span class="wname">PISTOL</span>
+          <span class="wammo">∞</span>
+        </div>
+        <div id="ws1" class="wslot">
+          <span class="wkey">2</span>
+          <span class="wname">SHOTGUN</span>
+          <span class="wammo">24</span>
+        </div>
+        <div id="ws2" class="wslot">
+          <span class="wkey">3</span>
+          <span class="wname">M.GUN</span>
+          <span class="wammo">120</span>
+        </div>
+        <div id="ws3" class="wslot">
+          <span class="wkey">4</span>
+          <span class="wname">ROCKET</span>
+          <span class="wammo">6</span>
+        </div>
+      </div>
+    </div><!-- /hud -->
+
+    <!-- ══════════════════ START SCREEN ══════════════════ -->
+    <div id="startScreen" class="overlay">
+      <div class="scanlines"></div>
+      <div class="overlay-inner">
+        <div class="title-block">
+          <h1 id="gameTitle">BOXHEAD</h1>
+          <p id="gameSub">ZOMBIE ARENA</p>
+        </div>
+
+        <div class="controls-grid">
+          <div class="ctrl-item"><span class="ctrl-key">WASD</span><span class="ctrl-desc">Move</span></div>
+          <div class="ctrl-item"><span class="ctrl-key">MOUSE</span><span class="ctrl-desc">Aim</span></div>
+          <div class="ctrl-item"><span class="ctrl-key">CLICK</span><span class="ctrl-desc">Shoot</span></div>
+          <div class="ctrl-item"><span class="ctrl-key">1–4</span><span class="ctrl-desc">Weapons</span></div>
+          <div class="ctrl-item"><span class="ctrl-key">R</span><span class="ctrl-desc">Reload</span></div>
+          <div class="ctrl-item"><span class="ctrl-key">ESC</span><span class="ctrl-desc">Pause</span></div>
+        </div>
+
+        <button id="startBtn" class="btn-arcade">▶ START GAME</button>
+        <div id="hiScoreRow">HIGH SCORE: <span id="highScoreNum">0</span></div>
+      </div>
+    </div>
+
+    <!-- ══════════════════ PAUSE SCREEN ══════════════════ -->
+    <div id="pauseScreen" class="overlay hidden">
+      <div class="overlay-inner">
+        <h2 class="overlay-title">— PAUSED —</h2>
+        <button id="resumeBtn" class="btn-arcade">▶ RESUME</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════ GAME OVER SCREEN ══════════════════ -->
+    <div id="gameOverScreen" class="overlay hidden">
+      <div class="scanlines"></div>
+      <div class="overlay-inner">
+        <h2 id="overTitle">GAME OVER</h2>
+        <div id="statsPanel">
+          <div class="stat-row"><span>SCORE</span><span id="finalScore">0</span></div>
+          <div class="stat-row"><span>WAVE</span><span id="finalWave">0</span></div>
+          <div class="stat-row"><span>KILLS</span><span id="finalKills">0</span></div>
+        </div>
+        <div id="newHighScore" class="hidden">⭐ NEW HIGH SCORE! ⭐</div>
+        <button id="restartBtn" class="btn-arcade">↺ PLAY AGAIN</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════ WAVE ANNOUNCE ══════════════════ -->
+    <div id="waveAnnounce">
+      <span id="waveAnnounceText"></span>
+    </div>
+
+  </div><!-- /gameContainer -->
+
+  <script src="script.js"></script>
+</body>
+</html>

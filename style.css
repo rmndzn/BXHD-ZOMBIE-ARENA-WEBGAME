@@ -1,0 +1,364 @@
+/* ================================================================
+   BOXHEAD ZOMBIE ARENA — Stylesheet
+   Dark arcade theme: neon green + blood red accents
+   ================================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Press+Start+2P&display=swap');
+
+/* ── Reset ───────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Body ────────────────────────────────────────────────────── */
+body {
+  background: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: 'Share Tech Mono', 'Courier New', monospace;
+  overflow: hidden;
+  cursor: crosshair;
+  user-select: none;
+}
+
+/* ── Game Container ──────────────────────────────────────────── */
+#gameContainer {
+  position: relative;
+  display: inline-block;
+  box-shadow:
+    0 0 0 2px #1a3a1a,
+    0 0 0 4px #00ff44,
+    0 0 40px rgba(0,255,68,0.3),
+    0 0 80px rgba(0,255,68,0.1);
+}
+
+/* ── Canvas ──────────────────────────────────────────────────── */
+#gameCanvas {
+  display: block;
+  image-rendering: pixelated;
+}
+
+/* ── HUD ─────────────────────────────────────────────────────── */
+#hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+#hud.hidden { display: none; }
+
+#hudTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 8px 12px;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 100%);
+}
+
+/* Left panel */
+#hudLeft { display: flex; flex-direction: column; gap: 4px; min-width: 160px; }
+
+.hud-label {
+  font-size: 9px;
+  color: #006622;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+#healthWrap { display: flex; align-items: center; gap: 8px; }
+#healthBar {
+  width: 120px; height: 12px;
+  background: #1a0000;
+  border: 1px solid #330000;
+  box-shadow: inset 0 0 4px #000, 0 0 6px rgba(255,0,0,0.2);
+  overflow: hidden;
+}
+#healthFill {
+  height: 100%;
+  width: 100%;
+  background: #00ee44;
+  transition: width 0.15s ease, background 0.3s ease;
+  box-shadow: 0 0 6px currentColor;
+}
+#healthNum { font-size: 13px; color: #00ff44; min-width: 28px; }
+
+#livesRow { display: flex; gap: 8px; align-items: center; margin-top: 2px; }
+#livesNum { font-size: 11px; color: #ff2244; letter-spacing: 2px; }
+
+/* Center panel */
+#hudCenter {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+#waveDisplay {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 14px;
+  color: #00ff44;
+  text-shadow: 0 0 10px #00ff44, 0 0 20px rgba(0,255,68,0.4);
+  letter-spacing: 3px;
+}
+#waveStatus {
+  font-size: 9px;
+  color: #ffdd00;
+  letter-spacing: 1px;
+  min-height: 14px;
+}
+
+/* Right panel */
+#hudRight { text-align: right; display: flex; flex-direction: column; gap: 2px; min-width: 130px; }
+#scoreNum {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 13px;
+  color: #ffdd00;
+  text-shadow: 0 0 8px #ffaa00;
+}
+#weaponName {
+  font-size: 11px;
+  color: #aaffcc;
+  letter-spacing: 1px;
+  margin-top: 2px;
+}
+#ammoDisplay {
+  font-size: 12px;
+  color: #ffdd44;
+}
+
+/* ── Weapon Slots ────────────────────────────────────────────── */
+#weaponSlots {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 12px;
+  background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 100%);
+}
+
+.wslot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 5px 8px;
+  border: 1px solid #1a2e1a;
+  background: rgba(0,10,0,0.7);
+  min-width: 60px;
+  transition: all 0.1s;
+}
+.wslot.active {
+  border-color: #00ff44;
+  background: rgba(0,50,10,0.8);
+  box-shadow: 0 0 8px rgba(0,255,68,0.4), inset 0 0 8px rgba(0,255,68,0.1);
+}
+.wkey  { font-size: 9px; color: #446644; }
+.wslot.active .wkey { color: #00ff44; }
+.wname { font-size: 8px; color: #88aa88; letter-spacing: 0.5px; }
+.wslot.active .wname { color: #ccffcc; }
+.wammo { font-size: 10px; color: #ffdd44; font-family: 'Press Start 2P', monospace; }
+
+/* ── Overlays ────────────────────────────────────────────────── */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0,0,0,0.88);
+  z-index: 20;
+}
+.overlay.hidden { display: none; }
+
+.scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.18) 2px,
+    rgba(0,0,0,0.18) 4px
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.overlay-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+  padding: 20px;
+}
+
+/* Start screen title */
+.title-block { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+
+#gameTitle {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 52px;
+  color: #00ff44;
+  text-shadow:
+    0 0 10px #00ff44,
+    0 0 30px rgba(0,255,68,0.7),
+    0 0 60px rgba(0,255,68,0.3),
+    3px 3px 0 #004418;
+  letter-spacing: 6px;
+  animation: titlePulse 2.5s ease-in-out infinite;
+}
+
+@keyframes titlePulse {
+  0%, 100% { text-shadow: 0 0 10px #00ff44, 0 0 30px rgba(0,255,68,0.7), 3px 3px 0 #004418; }
+  50%       { text-shadow: 0 0 20px #00ff44, 0 0 50px rgba(0,255,68,1), 0 0 80px rgba(0,255,68,0.4), 3px 3px 0 #004418; }
+}
+
+#gameSub {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 13px;
+  color: #ff2244;
+  text-shadow: 0 0 8px #ff2244, 0 0 20px rgba(255,34,68,0.5);
+  letter-spacing: 8px;
+}
+
+/* Controls grid */
+.controls-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px 16px;
+  padding: 14px 20px;
+  border: 1px solid #1a3a1a;
+  background: rgba(0,20,0,0.5);
+}
+.ctrl-item { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.ctrl-key {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 8px;
+  color: #00ff44;
+  padding: 3px 6px;
+  border: 1px solid #004422;
+  background: rgba(0,40,10,0.8);
+  text-shadow: 0 0 6px #00ff44;
+}
+.ctrl-desc { font-size: 9px; color: #668866; letter-spacing: 1px; }
+
+/* High score */
+#hiScoreRow {
+  font-size: 10px;
+  color: #ffdd44;
+  letter-spacing: 2px;
+  text-shadow: 0 0 8px #ffaa00;
+}
+#highScoreNum { color: #ff8800; }
+
+/* Pause title */
+.overlay-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 22px;
+  color: #00ff44;
+  text-shadow: 0 0 12px #00ff44;
+  letter-spacing: 4px;
+}
+
+/* Game over */
+#overTitle {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 34px;
+  color: #ff2244;
+  text-shadow:
+    0 0 12px #ff2244,
+    0 0 30px rgba(255,34,68,0.6),
+    3px 3px 0 #660011;
+  letter-spacing: 3px;
+  animation: flicker 0.15s infinite;
+}
+@keyframes flicker {
+  0%,100% { opacity: 1; }
+  50% { opacity: 0.92; }
+}
+
+#statsPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 32px;
+  border: 1px solid #330011;
+  background: rgba(30,0,5,0.7);
+  min-width: 260px;
+}
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #cc8888;
+  letter-spacing: 1px;
+}
+.stat-row span:last-child { color: #ffdd44; font-family: 'Press Start 2P', monospace; font-size: 11px; }
+
+#newHighScore {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+  color: #ffdd00;
+  text-shadow: 0 0 10px #ffaa00, 0 0 20px rgba(255,170,0,0.6);
+  letter-spacing: 2px;
+  animation: bounce 0.6s ease-in-out infinite alternate;
+}
+@keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-4px); } }
+#newHighScore.hidden { display: none; }
+
+/* ── Arcade Button ───────────────────────────────────────────── */
+.btn-arcade {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 13px;
+  color: #000;
+  background: #00ff44;
+  border: none;
+  padding: 14px 30px;
+  cursor: pointer;
+  letter-spacing: 2px;
+  box-shadow:
+    0 6px 0 #008822,
+    0 0 20px rgba(0,255,68,0.5);
+  transition: all 0.08s;
+  position: relative;
+  text-shadow: none;
+}
+.btn-arcade:hover {
+  background: #44ff88;
+  box-shadow: 0 6px 0 #00aa33, 0 0 30px rgba(0,255,68,0.8);
+  transform: translateY(-1px);
+}
+.btn-arcade:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #008822, 0 0 10px rgba(0,255,68,0.3);
+}
+
+/* ── Wave Announce ───────────────────────────────────────────── */
+#waveAnnounce {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 30;
+}
+#waveAnnounceText {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 32px;
+  color: #ffdd00;
+  text-shadow:
+    0 0 12px #ffaa00,
+    0 0 30px rgba(255,170,0,0.8),
+    3px 3px 0 #664400;
+  letter-spacing: 4px;
+  white-space: nowrap;
+}
+
+/* ── Scrollbar (hide) ────────────────────────────────────────── */
+::-webkit-scrollbar { display: none; }
